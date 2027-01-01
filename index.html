@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueStream HD — Descargador y Reproductor</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="cinema-backdrop" class="cinema-backdrop hidden" aria-hidden="true"></div>
+
+  <div class="bg-layer" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <main class="app">
+    <header class="topbar glass">
+      <div>
+        <span class="badge">Liquid Glass HD · VSCodroid</span>
+        <h1>BlueStream</h1>
+        <p class="subtitle">Reproductor HD, controles táctiles, cola y proxy local</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span id="count-total">0</span>
+          <small>En cola</small>
+        </div>
+        <div class="stat-card">
+          <span id="count-done">0</span>
+          <small>Listos</small>
+        </div>
+      </div>
+    </header>
+
+    <section id="player-panel" class="panel glass player-panel hidden">
+      <div class="player-header">
+        <div>
+          <h2 id="player-title">Reproductor</h2>
+          <small id="player-meta" class="meta-pill">HD listo</small>
+        </div>
+        <div class="actions">
+          <button id="rewind-10" class="btn btn-chip btn-sm" type="button" title="Retroceder 10s">⏪ -10s</button>
+          <button id="forward-10" class="btn btn-chip btn-sm" type="button" title="Adelantar 10s">⏩ +10s</button>
+          <select id="playback-rate" class="mini-select" title="Velocidad">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+          <button id="toggle-fit" class="btn btn-chip btn-sm" type="button" aria-pressed="false">Ajuste: Nítido</button>
+          <button id="toggle-cinema" class="btn btn-chip btn-sm" type="button" aria-pressed="false">Modo cine</button>
+          <button id="btn-fullscreen" class="btn btn-primary btn-sm shine" type="button">Pantalla completa</button>
+          <a id="player-external" class="btn btn-ghost btn-sm hidden" target="_blank" rel="noopener noreferrer">Abrir fuera</a>
+          <button id="close-player" class="btn btn-danger btn-sm" type="button">Cerrar</button>
+        </div>
+      </div>
+
+      <div id="video-stage" class="video-wrap">
+        <video id="video-player" controls playsinline preload="auto"></video>
+        <iframe
+          id="iframe-player"
+          class="hidden"
+          title="Reproductor embebido"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p id="player-note" class="hint"></p>
+    </section>
+
+    <section class="panel glass form-panel">
+      <form id="link-form" class="form-grid">
+        <div class="field">
+          <label for="movie-title">Título o búsqueda TMDB</label>
+          <input id="movie-title" type="text" placeholder="Ej. Interestelar" required />
+        </div>
+
+        <div class="field">
+          <label for="movie-url">Enlace (.mp4, .mkv, YouTube o página)</label>
+          <input id="movie-url" type="url" placeholder="https://servidor.com/pelicula-1080p.mp4" required />
+        </div>
+
+        <div class="field field-small">
+          <label for="movie-quality">Calidad / Formato</label>
+          <select id="movie-quality">
+            <option value="4K HDR">4K HDR</option>
+            <option value="1080p MP4" selected>1080p MP4</option>
+            <option value="720p MP4">720p MP4</option>
+            <option value="MKV / WebM">MKV / WebM</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary shine">＋ Añadir</button>
+      </form>
+
+      <div class="config-grid">
+        <label class="toggle-row">
+          <input id="use-proxy" type="checkbox" />
+          <span>Usar proxy local</span>
+        </label>
+        <input id="proxy-url" type="url" value="http://127.0.0.1:3000" placeholder="http://127.0.0.1:3000" />
+        <input id="tmdb-key" type="password" placeholder="TMDB API Key (opcional)" />
+      </div>
+
+      <div class="local-bar">
+        <label class="btn btn-primary btn-sm shine file-btn">
+          🎬 Abrir película desde mi celular
+          <input id="local-file-input" type="file" accept="video/*,.mkv" hidden />
+        </label>
+        <span class="hint-inline">Tip: para máxima nitidez, reproduce archivos locales o enlaces directos en Pantalla completa.</span>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="section-head">
+        <h2>Cola de descargas</h2>
+        <div class="actions">
+          <button id="clear-done" class="btn btn-chip btn-sm" type="button">🧹 Limpiar listos</button>
+        </div>
+      </div>
+      <div id="queue-list" class="queue-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+<a Yoi asous a> YOI</a>
+</html>
